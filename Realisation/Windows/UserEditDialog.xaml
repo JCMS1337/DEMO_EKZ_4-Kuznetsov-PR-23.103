@@ -1,0 +1,63 @@
+<Window x:Class="Realisation.Windows.UserEditDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Пользователь — ООО Молочный комбинат «Полесье»"
+        Width="420" Height="390"
+        MinWidth="380" MinHeight="370"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="HeaderTextBlock"
+                   Grid.Row="0"
+                   Text="Добавление пользователя"
+                   FontSize="15" FontWeight="SemiBold"
+                   Margin="0,0,0,12"/>
+
+        <GroupBox Grid.Row="1" Header="Данные учетной записи" Padding="10">
+            <StackPanel>
+                <TextBlock Text="Логин *" Margin="0,0,0,3"/>
+                <TextBox x:Name="LoginTextBox" MaxLength="50" TabIndex="0" Margin="0,0,0,8"/>
+
+                <TextBlock x:Name="PasswordLabelTextBlock" Text="Пароль *" Margin="0,0,0,3"/>
+                <PasswordBox x:Name="PasswordInputBox" MaxLength="100" TabIndex="1" Margin="0,0,0,8"/>
+
+                <TextBlock Text="ФИО *" Margin="0,0,0,3"/>
+                <TextBox x:Name="FullNameTextBox" MaxLength="150" TabIndex="2" Margin="0,0,0,8"/>
+
+                <TextBlock Text="Роль *" Margin="0,0,0,3"/>
+                <ComboBox x:Name="RoleComboBox" TabIndex="3" Margin="0,0,0,10">
+                    <ComboBoxItem Content="Администратор"/>
+                    <ComboBoxItem Content="Пользователь"/>
+                </ComboBox>
+
+                <CheckBox x:Name="IsBlockedCheckBox"
+                          Content="Учетная запись заблокирована"
+                          TabIndex="4"/>
+            </StackPanel>
+        </GroupBox>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,12,0,0">
+            <Button x:Name="SaveButton"
+                    Content="Сохранить"
+                    MinWidth="95"
+                    Margin="0,0,8,0"
+                    TabIndex="5"
+                    IsDefault="True"
+                    Click="SaveButton_Click"/>
+            <Button x:Name="CancelButton"
+                    Content="Отмена"
+                    MinWidth="90"
+                    TabIndex="6"
+                    IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

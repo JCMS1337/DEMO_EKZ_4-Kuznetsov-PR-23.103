@@ -1,0 +1,89 @@
+<Window x:Class="Realisation.Windows.CreateOrderDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Создание заказа покупателя — ООО Молочный комбинат «Полесье»"
+        Width="640" Height="470"
+        MinWidth="560" MinHeight="420"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <GroupBox Grid.Row="0" Header="Заказчик" Padding="10" Margin="0,0,0,10">
+            <ComboBox x:Name="CustomerComboBox"
+                      DisplayMemberPath="Naimenovanie"
+                      TabIndex="0"/>
+        </GroupBox>
+
+        <GroupBox Grid.Row="1" Header="Добавление продукции" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Продукция *" Margin="0,0,0,3"/>
+                    <ComboBox x:Name="ProductComboBox"
+                              DisplayMemberPath="Naimenovanie"
+                              TabIndex="1"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Кол-во *" Margin="0,0,0,3"/>
+                    <TextBox x:Name="QuantityTextBox"
+                             Text="1"
+                             MaxLength="10"
+                             TabIndex="2"/>
+                </StackPanel>
+
+                <Button x:Name="AddLineButton"
+                        Grid.Column="4"
+                        Content="Добавить"
+                        VerticalAlignment="Bottom"
+                        MinWidth="95"
+                        TabIndex="3"
+                        Click="AddLineButton_Click"/>
+            </Grid>
+        </GroupBox>
+
+        <DataGrid x:Name="OrderLinesDataGrid" Grid.Row="2" Margin="0,0,0,12">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Продукция" Binding="{Binding ProdukciyaNaimenovanie}" Width="*"/>
+                <DataGridTextColumn Header="Кол-во" Binding="{Binding Kolichestvo, StringFormat=N3}" Width="90"/>
+                <DataGridTextColumn Header="Цена (руб.)" Binding="{Binding Cena, StringFormat=N2}" Width="105"/>
+                <DataGridTextColumn Header="Сумма (руб.)" Binding="{Binding Summa, StringFormat=N2}" Width="110"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <DockPanel Grid.Row="3" LastChildFill="False">
+            <TextBlock x:Name="OrderTotalTextBlock"
+                       DockPanel.Dock="Left"
+                       Text="Итого: 0,00 руб."
+                       FontSize="14" FontWeight="SemiBold"
+                       VerticalAlignment="Center"/>
+
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="SaveOrderButton"
+                        Content="Сохранить заказ"
+                        MinWidth="125"
+                        Margin="0,0,8,0"
+                        TabIndex="4"
+                        Click="SaveOrderButton_Click"/>
+                <Button x:Name="CancelButton"
+                        Content="Отмена"
+                        MinWidth="90"
+                        TabIndex="5"
+                        IsCancel="True"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

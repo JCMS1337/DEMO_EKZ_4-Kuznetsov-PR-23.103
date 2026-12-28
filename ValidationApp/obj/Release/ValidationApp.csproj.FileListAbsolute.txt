@@ -1,0 +1,15 @@
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\bin\Release\Docs\ТестКейс.docx
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\bin\Release\ValidationApp.exe.config
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\bin\Release\ValidationApp.exe
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\bin\Release\ValidationApp.pdb
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\obj\Release\ValidationApp.csproj.AssemblyReference.cache
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\obj\Release\Windows\ValidationWindow.baml
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\obj\Release\App.baml
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\obj\Release\Windows\ValidationWindow.g.cs
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\obj\Release\App.g.cs
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\obj\Release\ValidationApp_Content.g.cs
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\obj\Release\ValidationApp_MarkupCompile.cache
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\obj\Release\ValidationApp.g.resources
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\obj\Release\ValidationApp.csproj.CoreCompileInputs.cache
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\obj\Release\ValidationApp.exe
+C:\Users\Admin\OneDrive\Рабочий стол\задания\ВиПКС (Гребер)\DEMO_EKZ_4\Realisation\ValidationApp\obj\Release\ValidationApp.pdb

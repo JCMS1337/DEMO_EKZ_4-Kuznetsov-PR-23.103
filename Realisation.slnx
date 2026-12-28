@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Realisation/Realisation.csproj" Id="0101fa34-254c-4c82-b0d4-809a354fd761" />
+  <Project Path="ValidationApp/ValidationApp.csproj" Id="7c4d8d2e-3b6f-4f27-9a11-8b5b6c1d4201" />
+</Solution>

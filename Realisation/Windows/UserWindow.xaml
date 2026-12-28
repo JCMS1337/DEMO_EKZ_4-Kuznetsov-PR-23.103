@@ -1,0 +1,127 @@
+<Window x:Class="Realisation.Windows.UserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Рабочий стол пользователя — ООО Молочный комбинат «Полесье»"
+        Width="1040" Height="620"
+        MinWidth="840" MinHeight="480"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,10" LastChildFill="False">
+            <TextBlock x:Name="GreetingTextBlock"
+                       DockPanel.Dock="Left"
+                       Text="Добро пожаловать!"
+                       FontSize="15" FontWeight="SemiBold"
+                       VerticalAlignment="Center"/>
+            <Button x:Name="LogoutButton"
+                    DockPanel.Dock="Right"
+                    Content="Выход"
+                    Width="100"
+                    TabIndex="10"
+                    Click="LogoutButton_Click"/>
+        </DockPanel>
+
+        <TabControl Grid.Row="1">
+            <TabItem Header="Мои заказы / Расчет стоимости">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,10" LastChildFill="False">
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                            <Button x:Name="CreateOrderButton"
+                                    Content="Создать заказ"
+                                    MinWidth="120"
+                                    Margin="0,0,8,0"
+                                    TabIndex="0"
+                                    Click="CreateOrderButton_Click"/>
+                            <Button x:Name="RefreshOrdersButton"
+                                    Content="Обновить"
+                                    MinWidth="95"
+                                    TabIndex="1"
+                                    Click="RefreshOrdersButton_Click"/>
+                        </StackPanel>
+
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Поиск (номер / заказчик):"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,8,0"/>
+                            <TextBox x:Name="OrderSearchTextBox"
+                                     Width="230"
+                                     TabIndex="2"
+                                     TextChanged="OrderSearchTextBox_TextChanged"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <DataGrid x:Name="OrdersDataGrid" Grid.Row="1" TabIndex="3">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№ заказа" Binding="{Binding NomerZakaza}" Width="75"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding DataZakaza, StringFormat=dd.MM.yyyy}" Width="90"/>
+                            <DataGridTextColumn Header="Заказчик" Binding="{Binding Zakazchik}" Width="150"/>
+                            <DataGridTextColumn Header="Продукция" Binding="{Binding Produkciya}" Width="*"/>
+                            <DataGridTextColumn Header="Кол-во" Binding="{Binding ObshcheeKolichestvo, StringFormat=N3}" Width="85"/>
+                            <DataGridTextColumn Header="Стоимость материалов (руб.)" Binding="{Binding StoimostMaterialov, StringFormat=N2}" Width="175"/>
+                            <DataGridTextColumn Header="Полная стоимость (руб.)" Binding="{Binding PolnayaStoimost, StringFormat=N2}" Width="160"/>
+                            <DataGridTextColumn Header="Оформил" Binding="{Binding OformilPolzovatel}" Width="145"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Справочник продукции и спецификаций">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Text="Готовая продукция (выберите строку для просмотра спецификации):"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,6"/>
+
+                    <DataGrid x:Name="ProductsDataGrid"
+                              Grid.Row="1"
+                              SelectionChanged="ProductsDataGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding Kod}" Width="120"/>
+                            <DataGridTextColumn Header="Наименование продукции" Binding="{Binding Naimenovanie}" Width="*"/>
+                            <DataGridTextColumn Header="Ед. изм." Binding="{Binding EdinicaIzmereniya}" Width="90"/>
+                            <DataGridTextColumn Header="Отпускная цена (руб.)" Binding="{Binding Cena, StringFormat=N2}" Width="160"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <DockPanel Grid.Row="3" Margin="0,0,0,6" LastChildFill="False">
+                        <TextBlock x:Name="SelectedSpecHeaderTextBlock"
+                                   DockPanel.Dock="Left"
+                                   Text="Состав материалов и норма расхода по спецификации:"
+                                   FontWeight="SemiBold"/>
+                        <TextBlock x:Name="MaterialCostSummaryTextBlock"
+                                   DockPanel.Dock="Right"
+                                   FontWeight="SemiBold"/>
+                    </DockPanel>
+
+                    <DataGrid x:Name="SpecMaterialsDataGrid" Grid.Row="4">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding MaterialKod}" Width="120"/>
+                            <DataGridTextColumn Header="Материал" Binding="{Binding MaterialNaimenovanie}" Width="*"/>
+                            <DataGridTextColumn Header="Ед. изм." Binding="{Binding EdinicaIzmereniya}" Width="80"/>
+                            <DataGridTextColumn Header="Норма расхода" Binding="{Binding NormaRashoda, StringFormat=N3}" Width="120"/>
+                            <DataGridTextColumn Header="Цена материала (руб.)" Binding="{Binding CenaMateriala, StringFormat=N2}" Width="155"/>
+                            <DataGridTextColumn Header="Стоимость на 1 ед. (руб.)" Binding="{Binding StoimostNaEdinicu, StringFormat=N2}" Width="170"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
